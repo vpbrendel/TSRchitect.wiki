@@ -3,7 +3,7 @@
 Yes, this is possible and in fact a good way to keep order if you have multiple experiments or samples to keep track of.
 Consider the following example:
 
-1) Create the file `bamf.tsv` in your working directory (assuming your installed TSRchitect in your home directory):
+1) Create the file `bamf.tsv` in your working directory (assuming you installed TSRchitect in your home directory):
 
 ```bash 
 SAMPLE	ReplicateID	FILE
