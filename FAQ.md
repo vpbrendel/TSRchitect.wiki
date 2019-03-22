@@ -2,6 +2,7 @@
 
 Yes, this is possible and in fact a good way to keep order if you have multiple experiments or samples to keep track of.
 Consider the following example:
+
 `
 library("TSRchitect")
   
