@@ -42,7 +42,7 @@ sample2-rep1	2	~/TSRchitect/inst/extdata/bedFiles/sample2-rep1.bed
 sample2-rep2	2	~/TSRchitect/inst/extdata/bedFiles/sample2-rep2.bed
 ```
 
-Then, the following R code will nicely combine the input data into `tssObject.Combined`:
+Then, the following R code will nicely combine the input data into `test.ObjCombined`:
 
 ```R
 library("TSRchitect")
