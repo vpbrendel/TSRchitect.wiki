@@ -27,7 +27,22 @@ This should have loaded all the samples as specified.
 
 **Can I add data to an existing TSS object or combine different TSS objects?**
 
-Yes, quite easily so.
+Yes, quite easily so. Let's look at the following example - we have two .bam files to upload, and then our colleague Bob comes up with new data which he supplies in .bed format.  We'd want to look at the similarities and differences between the samples and replicates, and thus we'll set up two sample sheets (bamf1.tsv and bedf2.tsv):
+
+```
+SAMPLE	ReplicateID	FILE
+sample1-rep1	1	~/TSRchitect/inst/extdata/bamFiles/sample1-rep1.bam
+sample1-rep2	1	~/TSRchitect/inst/extdata/bamFiles/sample1-rep2.bam
+```
+and
+
+```
+SAMPLE	ReplicateID	FILE
+sample2-rep1	2	~/TSRchitect/inst/extdata/bedFiles/sample2-rep1.bed
+sample2-rep2	2	~/TSRchitect/inst/extdata/bedFiles/sample2-rep2.bed
+```
+
+Then, the following R code will nicely combine the input data into `tssObject.Combined`:
 
 ```R
 library("TSRchitect")
