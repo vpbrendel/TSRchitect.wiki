@@ -28,3 +28,27 @@ This should have loaded all the samples as specified.
 **Can I add data to an existing TSS object or combine different TSS objects?**
 
 Yes, quite easily so.
+
+```R
+library("TSRchitect")
+  
+test.Obj1 <- loadTSSobj(experimentTitle="Code example", inputDir=".", isPairedBAM=TRUE, isPairedBED=TRUE, sampleSheet="bamf1.tsv", sampleNames="", replicateIDs=0)
+
+test.Obj2 <- loadTSSobj(experimentTitle="Code example", inputDir=".", isPairedBAM=TRUE, isPairedBED=TRUE, sampleSheet="bedf2.tsv", sampleNames="", replicateIDs=0)
+
+
+# ... converting BAM/BED data into TSS information and attaching it to its tssObject object:
+test.Obj1 <- inputToTSS(test.Obj1)
+test.Obj2 <- inputToTSS(test.Obj2)
+
+# ... constructing the tag count per TSS data matrices:
+test.Obj1 <- processTSS(experimentName=test.Obj1, n.cores=2, tssSet="all", writeTable=FALSE)
+test.Obj2 <- processTSS(experimentName=test.Obj2, n.cores=2, tssSet="all", writeTable=FALSE)
+
+test.ObjCombined <- new("tssObject")
+test.ObjCombined@tssCountData <- c(test.Obj1@tssCountData,test.Obj2@tssCountData)
+test.ObjCombined@sampleNames  <- c(test.Obj1@sampleNames,test.Obj2@sampleNames)
+test.ObjCombined@replicateIDs <- c(1,1,2,2)
+test.ObjCombined@title <- "Combined object"
+str(test.ObjCombined)
+```
