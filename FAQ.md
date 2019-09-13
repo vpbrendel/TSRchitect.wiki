@@ -68,6 +68,8 @@ test.ObjCombined@title <- "Combined object"
 str(test.ObjCombined)
 ```
 
+<hr>
+
 **I have uploaded paired-end read data into my TSS object. How can I access the 3'-read information?**
 
 Although TSRchitect primarily focusses on 5'-read processing to derive transcription start site information, the mapping data of the paired 3'-reads is kept in the TSS object. Where you will find the data depends on your original input path. If you imported TSS profiling data from .bam files, then the 5'-read information is stored in a list of GAlignmnent objects called bamDataFirstRead, whereas the 3'-read information is stored in bamDataLastRead. For the example discussed before, you can see what has been loaded as follows:
