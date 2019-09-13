@@ -67,3 +67,42 @@ test.ObjCombined@replicateIDs <- c(1,1,2,2)
 test.ObjCombined@title <- "Combined object"
 str(test.ObjCombined)
 ```
+
+**I have uploaded paired-end read data into my TSS object. How can I access the 3'-read information?**
+
+Although TSRchitect primarily focusses on 5'-read processing to derive transcription start site information, the mapping data of the paired 3'-reads is kept in the TSS object. Where you will find the data depends on your original input path. If you imported TSS profiling data from .bam files, then the 5'-read information is stored in a list of GAlignmnent objects called bamDataFirstRead, whereas the 3'-read information is stored in bamDataLastRead. For the example discussed before, you can see what has been loaded as follows:
+
+```R
+library("TSRchitect")
+test.Obj <- loadTSSobj(experimentTitle="Code example", inputDir=".", isPairedBAM=TRUE, isPairedBED=TRUE, sampleSheet="bamf.tsv", sampleNames="", replicateIDs=0)
+
+show(test.Obj)
+str(test.Obj@bamDataLastRead)
+
+library("GenomicAlignments")
+grf <- granges(test.Obj@bamDataFirstRead[[1]], use.names=TRUE, use.mcols=TRUE)
+grl <- granges(test.Obj@bamDataLastRead[[1]], use.names=TRUE, use.mcols=TRUE)
+head(grf)
+head(grl)
+```
+
+Note that we have cast the GAlignment objects to GRanges using the granges() function of GenomicAlignments. We could retrieve the pair information as follows:
+
+```R
+dff <- as.data.frame(grf)
+dfl <- as.data.frame(grl)
+mdf <- merge(dff,dfl,by="qname",sort=TRUE)
+```
+
+If you loaded the original data in (paired) .bed format, then the mapping information is stored in bedData slot as a list of Pairs objects (see S4Vectors package). Equivalent to the above for .bam files, the following would do:
+
+```
+library("TSRchitect")
+test.Obj <- loadTSSobj(experimentTitle="Code example", inputDir=".", isPairedBAM=TRUE, isPairedBED=TRUE, sampleSheet="bedf.tsv", sampleNames="", replicateIDs=0)
+
+show(test.Obj)
+library("S4Vectors")
+first(test.Obj@bedData[[1]])
+second(test.Obj@bedData[[1]])
+mdf <- as.data.frame(test.Obj@bedData[[1]])
+```
