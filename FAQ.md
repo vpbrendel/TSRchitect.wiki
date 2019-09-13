@@ -94,7 +94,7 @@ dfl <- as.data.frame(grl)
 mdf <- merge(dff,dfl,by="qname",sort=TRUE)
 ```
 
-If you loaded the original data in (paired) .bed format, then the mapping information is stored in bedData slot as a list of Pairs objects (see S4Vectors package). Equivalent to the above for .bam files, the following would do:
+If you loaded the original data in (paired) .bed format, then the mapping information is stored in the bedData slot as a list of Pairs objects (see S4Vectors package). Equivalent to the above for .bam files, the following would do:
 
 ```
 library("TSRchitect")
